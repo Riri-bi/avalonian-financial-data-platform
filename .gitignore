@@ -1,0 +1,36 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+credentials.json
+.azure/
+
+# Jupyter and Fabric Notebooks
+.ipynb_checkpoints/
+
+# PySpark local development
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Local IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
