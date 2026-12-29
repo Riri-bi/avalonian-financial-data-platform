@@ -1,224 +1,124 @@
-
 # Avalonian Financial Data Platform
 
-### Microsoft Fabric | Data Engineering | Financial Analytics
+Microsoft Fabric | Data Engineering | Financial Analytics
 
-![Microsoft Fabric](https://img.shields.io/badge/Microsoft-Fabric-117865)
-![SQL](https://img.shields.io/badge/SQL-Data%20Engineering-blue)
-![Architecture](https://img.shields.io/badge/Architecture-Medallion-orange)
-![Status](https://img.shields.io/badge/Status-Active%20Development-brightgreen)
-![Updates](https://img.shields.io/badge/Development-Daily%20Updates%20Planned-blue)
+**Developer:** Ria Orolfo Vergara  
+**Project started:** December 15, 2026  
+**Status:** In Progress — Initial Bronze Ingestion Implemented
 
-> [!NOTE]
-> **Active Development Portfolio**
->
-> This project is actively maintained, with daily development and incremental updates planned.
->
-> New pipelines, transformation logic, data models, validation processes, and documentation will be added as implementation progresses.
->
-> This repository reflects the actual development lifecycle of a Microsoft Fabric data platform, from initial architecture and ingestion through transformation, analytical modeling, and business intelligence.
->
-> Visitors are encouraged to revisit this repository to follow the latest implementation progress, development log, and commit history.
+## Project Background
 
----
+I started this project to further develop my hands-on
+data engineering skills using Microsoft Fabric, building
+on my professional experience in business intelligence,
+data transformation, and financial reporting.
 
-## 1. Project Overview
+I selected a lending business scenario because of my
+previous experience working with financial services
+organizations, particularly in reporting modernization,
+portfolio analytics, and data modeling.
 
-The Avalonian Financial Data Platform is an independent data engineering portfolio project designed to demonstrate the implementation of a modern, end-to-end financial analytics platform using Microsoft Fabric.
+The objective is to build a financial data platform
+from ingestion through analytical reporting, while
+documenting my technical decisions, implementation
+progress, and challenges along the way.
 
-The project simulates a financial lending environment, integrating customer, loan application, loan portfolio, product, repayment, and transaction data into a centralized analytics platform using the Medallion Architecture.
+All datasets used in this project are synthetic.
 
-The objective is to develop a scalable, reliable, and analytics-ready data platform that supports operational reporting, portfolio monitoring, lending performance, and executive decision-making.
+## Current Implementation
 
-This project combines practical industry experience with modern data engineering technologies, focusing on data integration, transformation, data quality, dimensional modeling, and business intelligence.
+The following components have been implemented:
 
-## 2. Project Objectives
+- Microsoft Fabric workspace configuration
+- Bronze Lakehouse setup
+- Silver Lakehouse and Gold Warehouse provisioning
+- Preparation of six synthetic financial datasets
+- Customer CSV ingestion using Fabric Data Factory
+- Source-to-destination schema mapping
+- Customer Delta table creation
+- SQL-based data quality validation
+- Export of pipeline configuration for version control
 
-- Implement a modern data platform using Microsoft Fabric.
-- Centralize financial datasets within Microsoft OneLake.
-- Develop reusable and scalable data ingestion pipelines.
-- Implement data quality and validation processes.
-- Transform raw data into business-ready datasets.
-- Develop dimensional models for financial analytics.
-- Enable self-service analytics through Power BI.
-- Implement incremental data processing.
-- Establish version control and technical documentation.
-- Demonstrate the end-to-end data engineering development lifecycle.
+The initial customer ingestion pipeline has been
+executed successfully. Transformation, dimensional
+modeling, and reporting are the next stages.
 
-## 3. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Microsoft Fabric | Unified data and analytics platform |
-| Microsoft OneLake | Centralized data storage |
-| Fabric Lakehouse | Raw and transformed data storage |
-| Fabric Data Factory | Data ingestion and orchestration |
-| Data Pipelines | Data integration and workflow automation |
-| Delta Lake | Lakehouse table storage |
-| T-SQL | Data validation and analytical modeling |
-| Python | Planned data processing and automation |
-| PySpark | Planned scalable data transformation |
-| Fabric Notebooks | Planned data engineering and transformation |
-| Fabric Warehouse | Planned dimensional data modeling |
-| Power BI | Planned semantic modeling and reporting |
-| DAX | Planned business metrics and calculations |
-| Git and GitHub | Version control and documentation |
-| Visual Studio Code | Local development artifact management |
-
-## 4. Solution Architecture
-
-The platform follows the Medallion Architecture, organizing data into Bronze, Silver, and Gold layers to support progressive data refinement and analytical consumption.
+## Solution Architecture
 
 ```mermaid
 flowchart TD
-    A["Synthetic Financial Source Data"]
-    B["Fabric Data Factory - Ingestion"]
-    C["Bronze Lakehouse - Raw Delta Tables"]
-    D["SQL Data Quality Validation"]
-    E["Silver Lakehouse - Cleansed Data"]
-    F["Gold Warehouse - Dimensional Models"]
-    G["Power BI Semantic Models"]
-    H["Financial Analytics Dashboards"]
-
-    A --> B
-    B --> C
-    C --> D
-    D -. Planned .-> E
-    E -. Planned .-> F
-    F -. Planned .-> G
-    G -. Planned .-> H
-
-    style A fill:#DCEAF7,color:#000
-    style B fill:#D5F5E3,color:#000
-    style C fill:#CD7F32,color:#fff
-    style D fill:#D5F5E3,color:#000
-    style E fill:#C0C0C0,color:#000
-    style F fill:#FFD700,color:#000
-    style G fill:#F2C811,color:#000
-    style H fill:#DCEAF7,color:#000
+    A[Synthetic Financial Data] --> B[Fabric Data Factory]
+    B --> C[Bronze Lakehouse]
+    C --> D[SQL Data Quality Validation]
+    D -. Planned .-> E[Silver Lakehouse]
+    E -. Planned .-> F[Gold Warehouse]
+    F -. Planned .-> G[Power BI Semantic Model]
+    G -. Planned .-> H[Financial Dashboards]
 ```
 
-Solid arrows represent the initial implemented customer ingestion and validation workflow.
+Solid connections represent the implemented customer
+ingestion and validation workflow. Dashed connections
+represent planned implementation.
 
-Dashed arrows represent planned development.
+### Architecture Components
 
-### Architecture Layers
-
-| Layer | Component | Responsibility | Status |
-|---|---|---|---|
-| Source | Synthetic CSV datasets | Simulated financial source systems | Completed |
-| Ingestion | Fabric Data Factory | Data ingestion and orchestration | Initial implementation |
-| Bronze | LH_Bronze | Raw data and Delta tables | Initial implementation |
-| Silver | LH_Silver | Data cleansing and transformation | Provisioned |
-| Gold | WH_Gold | Dimensional and analytical models | Provisioned |
-| Analytics | Power BI | Semantic models and dashboards | Planned |
-
-### Microsoft Fabric Workspace
-
-![Fabric Workspace](docs/screenshots/01_medallion_workspace.png)
-
-## 5. Source Data
-
-The project uses six synthetic financial datasets designed to simulate the operational data of a financial lending organization.
-
-No production or confidential client data is intended to be included.
-
-| Dataset | Business Domain | Description |
+| Component | Purpose | Status |
 |---|---|---|
-| customers.csv | Customer Management | Customer master information |
-| loan_applications.csv | Lending Operations | Loan application records |
-| loans.csv | Loan Portfolio | Loan contract information |
-| products.csv | Product Management | Financial product information |
-| repayments.csv | Collections | Loan repayment records |
-| transactions.csv | Financial Operations | Financial transaction records |
+| OneLake | Centralized data storage | Configured |
+| LH_Bronze | Raw data ingestion | Initial implementation |
+| LH_Silver | Data transformation | Provisioned |
+| WH_Gold | Dimensional modeling | Provisioned |
+| Power BI | Financial analytics | Planned |
 
-The datasets will support customer analytics, lending performance, portfolio monitoring, repayment analysis, and financial reporting.
+## Source Data
 
-Source datasets are available in:
+The project simulates six financial business datasets.
 
-[data/synthetic](data/synthetic)
+| Dataset | Business Domain |
+|---|---|
+| customers.csv | Customer management |
+| loan_applications.csv | Lending operations |
+| loans.csv | Loan portfolio |
+| products.csv | Financial products |
+| repayments.csv | Collections |
+| transactions.csv | Financial transactions |
 
-## 6. Bronze Layer - Data Ingestion
+[View synthetic datasets](data/synthetic/)
 
-The Bronze layer serves as the raw data storage layer within Microsoft OneLake.
+## Bronze Ingestion
 
-Its primary responsibility is to ingest and preserve source data before applying business transformations.
-
-### Implemented Components
-
-- Bronze Lakehouse: LH_Bronze
-- CSV landing area
-- Fabric Data Factory pipeline: PL_Bronze_Ingestion
-- Copy Data activity: CP_Customers
-- Customer CSV ingestion
-- Source-to-destination schema mapping
-- Raw customer Delta table
-- Full-load overwrite strategy
-- Successful pipeline execution
-- SQL-based data quality validation
-
-### Source and Destination Configuration
+The initial pipeline, PL_Bronze_Ingestion, uses a Copy
+Data activity to load customer records from a CSV file
+in OneLake into a Bronze Delta table.
 
 | Configuration | Value |
 |---|---|
-| Source file | customers.csv |
-| Source format | Delimited text |
-| Source location | Files/landing/financial_source_data |
-| Destination table | dbo.raw_customers |
-| Destination platform | Fabric Lakehouse |
+| Source | customers.csv |
+| Destination | dbo.raw_customers |
 | Storage format | Delta table |
-| Load strategy | Full load / Overwrite |
+| Load approach | Full load / Overwrite |
 | Orchestration | Fabric Data Factory |
 
-### Bronze Lakehouse
+I started with a single dataset to establish a
+working ingestion and validation process before
+extending the pipeline to other source datasets.
 
-![Bronze Lakehouse](docs/screenshots/02_bronze_lakehouse.png)
+### Pipeline Execution
 
-### Data Factory Pipeline
+![Successful ingestion pipeline](docs/screenshots/04_pipeline_success.png)
 
-![Ingestion Pipeline](docs/screenshots/03_ingestion_pipeline.png)
+[View pipeline configuration](fabric/pipelines/PL_Bronze_Ingestion.json)
 
-### Successful Pipeline Execution
+## Data Quality Validation
 
-![Pipeline Success](docs/screenshots/04_pipeline_success.png)
+After ingestion, I used the Lakehouse SQL analytics
+endpoint to validate the customer table.
 
-### Pipeline Definition
+The validation checks include record counts,
+customer ID uniqueness, missing values, and
+registration date validity.
 
-The exported pipeline definition is available here:
-
-[PL_Bronze_Ingestion.json](fabric/pipelines/PL_Bronze_Ingestion.json)
-
-Environment-specific identifiers have been replaced with placeholders for public documentation.
-
-### Planned Bronze Enhancements
-
-- Metadata-driven ingestion
-- Parameterized data pipelines
-- Dynamic source and destination configuration
-- ForEach activity implementation
-- Ingestion of remaining financial datasets
-- Incremental data ingestion
-- Pipeline logging and monitoring
-- Error handling and retry mechanisms
-- Source-to-target reconciliation
-
-## 7. Data Quality and Validation
-
-SQL-based validation was implemented using the Fabric Lakehouse SQL analytics endpoint.
-
-The objective is to identify potential data quality issues before promoting data to the Silver layer.
-
-### Implemented Validation Rules
-
-- Total customer record count
-- Unique customer identifiers
-- Duplicate customer identifiers
-- Missing customer identifiers
-- Missing customer names
-- Missing regions
-- Invalid or missing registration dates
-
-### Customer Data Quality Results
+### Initial Validation Results
 
 | Validation Metric | Result |
 |---|---:|
@@ -230,449 +130,98 @@ The objective is to identify potential data quality issues before promoting data
 | Missing regions | 0 |
 | Invalid or missing dates | 0 |
 
-The initial customer dataset passed the implemented data quality checks.
+These results apply to the initial synthetic customer
+dataset and the implemented validation rules.
 
-These results validate the loaded customer table. Source-to-target reconciliation and automated quality monitoring are planned enhancements.
+![Data quality validation](docs/screenshots/05_data_quality_validation.png)
 
-### Validation Execution Results
+[View SQL validation script](sql/data_quality/DQ_Bronze_Customers.sql)
 
-![Data Quality Validation](docs/screenshots/05_data_quality_validation.png)
+## Technical Decisions
 
-### SQL Validation Script
-
-[DQ_Bronze_Customers.sql](sql/data_quality/DQ_Bronze_Customers.sql)
-
-### Planned Data Quality Enhancements
-
-- Automated validation across all datasets
-- Referential integrity checks
-- Primary key validation
-- Business rule validation
-- Source-to-target record reconciliation
-- Financial amount reconciliation
-- Data quality exception logging
-- Data quality monitoring framework
-
-## 8. Silver Layer - Data Transformation
-
-**Status: Provisioned - Transformation implementation planned**
-
-The Silver Lakehouse has been provisioned and will serve as the standardized and curated data layer.
-
-The primary objective is to transform raw source data into reliable, consistent, and business-ready datasets.
-
-### Planned Transformation Processes
-
-- Data cleansing and standardization
-- Data type conversion
-- Duplicate handling
-- Null value treatment
-- Date and timestamp standardization
-- Financial amount standardization
-- Business rule implementation
-- Cross-dataset integration
-- Referential integrity validation
-- PySpark-based transformations
-- Curated Delta table development
-
-### Proposed Silver Tables
-
-| Table | Description |
+| Decision | Reason |
 |---|---|
-| silver_customers | Cleansed customer records |
-| silver_loan_applications | Standardized loan application records |
-| silver_loans | Validated loan portfolio records |
-| silver_products | Standardized financial products |
-| silver_repayments | Cleansed repayment records |
-| silver_transactions | Validated financial transactions |
+| Medallion architecture | Separate raw, transformed, and analytical data |
+| Lakehouse for Bronze and Silver | Support Delta tables and future notebook transformations |
+| Warehouse for Gold | Support SQL-based dimensional modeling and reporting |
+| Full-load ingestion | Establish the initial baseline before introducing incremental processing |
+| Synthetic financial data | Develop realistic business scenarios without exposing client information |
 
-Transformations are planned to be implemented using Fabric Notebooks and PySpark, with SQL-based validation where appropriate.
+These decisions may be refined as the implementation
+progresses.
 
-## 9. Gold Layer - Analytical Data Modeling
+## Challenges and Lessons Learned
 
-**Status: Provisioned - Dimensional modeling planned**
+During the initial ingestion implementation,
+I encountered a source path configuration issue
+in the Fabric Data Factory pipeline.
 
-The Gold Warehouse has been provisioned and will serve as the business-facing analytical data layer.
+After reviewing and correcting the source
+configuration, I successfully executed the pipeline
+and validated the resulting customer table.
 
-The objective is to develop optimized dimensional models that support financial reporting, operational analytics, and executive dashboards.
+This stage reinforced the importance of checking
+source paths, schema mappings, and ingestion results
+before proceeding with downstream transformations.
 
-### Proposed Dimension Tables
+## Reproducing the Implementation
 
-| Dimension | Description |
-|---|---|
-| DimCustomer | Customer attributes and segmentation |
-| DimProduct | Financial product attributes |
-| DimDate | Calendar and reporting periods |
-
-### Proposed Fact Tables
-
-| Fact Table | Description |
-|---|---|
-| FactLoanApplication | Loan application and conversion metrics |
-| FactLoan | Loan portfolio and origination metrics |
-| FactRepayment | Repayment and collections metrics |
-| FactTransaction | Financial transaction metrics |
-
-### Planned Modeling Techniques
-
-- Star schema architecture
-- Fact and dimension modeling
-- Surrogate key implementation
-- Conformed dimensions
-- Slowly changing dimensions where applicable
-- Incremental data processing
-- Analytical SQL views
-- Business metric standardization
-
-### Proposed Dimensional Model
-
-```mermaid
-flowchart LR
-    DC["DimCustomer"]
-    DP["DimProduct"]
-    DD["DimDate"]
-
-    FLA["FactLoanApplication"]
-    FL["FactLoan"]
-    FR["FactRepayment"]
-    FT["FactTransaction"]
-
-    DC --> FLA
-    DC --> FL
-    DC --> FR
-    DC --> FT
-
-    DP --> FLA
-    DP --> FL
-
-    DD --> FLA
-    DD --> FL
-    DD --> FR
-    DD --> FT
-```
-
-The proposed model is subject to refinement during implementation based on source data relationships, business requirements, and fact table granularity.
-
-## 10. Planned Financial Analytics
-
-The reporting layer will focus on delivering actionable insights across financial operations and lending performance.
-
-### Lending Performance
-
-- Total loan applications
-- Submitted applications
-- Approved applications
-- Settled loans
-- Application conversion rates
-- Approval rates
-- Settlement rates
-- Loan origination amounts
-
-### Portfolio Performance
-
-- Active loan portfolio
-- Outstanding loan balances
-- Loan portfolio growth
-- Product-level performance
-- Customer-level exposure
-- Portfolio trends
-
-### Collections and Repayment Analytics
-
-- Total repayments
-- Repayment performance
-- Outstanding balances
-- Delinquency and arrears
-- Days past due
-- Collection performance
-
-### Customer Analytics
-
-- Customer acquisition
-- Active customers
-- Customer segmentation
-- Customer portfolio distribution
-- Regional performance
-
-### Executive Reporting
-
-- Month-to-date performance
-- Year-to-date performance
-- Month-over-month growth
-- Year-over-year growth
-- Financial performance trends
-- Executive business KPIs
-
-The final metric definitions will depend on the available source fields and implemented business rules.
-
-## 11. Power BI and Semantic Modeling
-
-**Status: Planned**
-
-The analytical layer will be integrated with Power BI to deliver interactive dashboards and self-service reporting.
-
-### Planned Implementation
-
-- Fabric semantic models
-- Direct Lake connectivity where appropriate
-- Star schema relationships
-- Centralized DAX measures
-- Time intelligence calculations
-- Dynamic reporting filters
-- Financial performance dashboards
-- Portfolio monitoring dashboards
-- Collections and repayment dashboards
-- Executive reporting
-
-The semantic model will provide a consistent business definition layer across reporting solutions.
-
-## 12. Repository Structure
-
-```text
-avalonian-financial-data-platform/
-|
-|-- data/
-|   |-- synthetic/
-|       |-- customers.csv
-|       |-- loan_applications.csv
-|       |-- loans.csv
-|       |-- products.csv
-|       |-- repayments.csv
-|       |-- transactions.csv
-|
-|-- fabric/
-|   |-- pipelines/
-|       |-- PL_Bronze_Ingestion.json
-|
-|-- sql/
-|   |-- data_quality/
-|       |-- DQ_Bronze_Customers.sql
-|
-|-- docs/
-|   |-- screenshots/
-|       |-- 01_medallion_workspace.png
-|       |-- 02_bronze_lakehouse.png
-|       |-- 03_ingestion_pipeline.png
-|       |-- 04_pipeline_success.png
-|       |-- 05_data_quality_validation.png
-|
-|-- .gitignore
-|-- README.md
-```
-
-Additional directories and development artifacts will be populated as implementation progresses.
-
-## 13. Implementation Roadmap
-
-### Phase 1 - Foundation and Bronze Ingestion
-
-- [x] Microsoft Fabric workspace setup
-- [x] Medallion Architecture provisioning
-- [x] Synthetic financial source datasets
-- [x] Bronze Lakehouse setup
-- [x] Silver Lakehouse provisioning
-- [x] Gold Warehouse provisioning
-- [x] Customer ingestion pipeline
-- [x] Customer Delta table
-- [x] SQL data quality validation
-- [x] GitHub repository setup
-- [x] Initial technical documentation
-- [ ] Metadata-driven ingestion pipeline
-- [ ] Parameterized source configuration
-- [ ] Ingestion of remaining financial datasets
-- [ ] Source-to-target reconciliation
-- [ ] Automated pipeline monitoring
-
-### Phase 2 - Silver Transformation
-
-- [ ] Fabric Notebook development
-- [ ] PySpark transformations
-- [ ] Data cleansing and standardization
-- [ ] Data type conversion
-- [ ] Business rule implementation
-- [ ] Cross-dataset integration
-- [ ] Curated Delta tables
-- [ ] Automated data quality checks
-
-### Phase 3 - Gold Modeling
-
-- [ ] Dimensional data model
-- [ ] Dimension table development
-- [ ] Fact table development
-- [ ] Surrogate key implementation
-- [ ] Incremental processing
-- [ ] Analytical SQL views
-- [ ] Financial metric validation
-
-### Phase 4 - Analytics and Reporting
-
-- [ ] Power BI semantic models
-- [ ] Direct Lake connectivity assessment
-- [ ] DAX business measures
-- [ ] Lending performance dashboards
-- [ ] Portfolio analytics
-- [ ] Collections and repayment analytics
-- [ ] Executive reporting
-
-### Phase 5 - Production Readiness
-
-- [ ] Pipeline error handling
-- [ ] Automated logging
-- [ ] Data quality monitoring
-- [ ] Performance optimization
-- [ ] Incremental load optimization
-- [ ] Deployment automation
-- [ ] CI/CD integration
-- [ ] Technical documentation refinement
-
-## 14. Version Control and Reproducibility
-
-Development and execution take place within Microsoft Fabric.
-
-Selected implementation artifacts are manually exported and maintained in GitHub using Visual Studio Code.
-
-This approach provides visibility into the development lifecycle while maintaining a separate repository for source code, technical documentation, and implementation evidence.
-
-### Version Control Practices
-
-- Incremental Git commits
-- Descriptive commit messages
-- Organized repository structure
-- Technical documentation
-- Development milestone tracking
-- Environment-specific configuration sanitization
-
-### Reproducing the Implementation
-
-To reproduce the initial customer ingestion workflow:
-
-1. Create a Microsoft Fabric workspace with an eligible capacity.
-2. Create the Bronze Lakehouse named LH_Bronze.
-3. Upload customers.csv into the landing directory.
+1. Create a Microsoft Fabric workspace.
+2. Create a Lakehouse named LH_Bronze.
+3. Upload customers.csv to the landing directory.
 4. Create a Fabric Data Factory pipeline.
-5. Configure the Copy Data activity using the published pipeline definition as a reference.
-6. Replace environment-specific identifiers with the appropriate workspace and Lakehouse references.
-7. Execute the pipeline to populate the raw customer Delta table.
-8. Open the Lakehouse SQL analytics endpoint.
-9. Execute the published SQL data quality validation script.
-10. Review the validation results.
+5. Use the published pipeline configuration as a reference.
+6. Configure the appropriate workspace and Lakehouse identifiers.
+7. Execute the customer ingestion pipeline.
+8. Run the SQL validation script using the SQL analytics endpoint.
+9. Review the validation results.
 
-### Current Limitations
+An eligible Microsoft Fabric capacity is required.
 
-- The repository is a reference implementation rather than an automated deployment package.
-- Native Fabric-to-GitHub synchronization is not currently configured.
-- Environment-specific identifiers require configuration before deployment.
-- Only the initial customer ingestion and validation workflow has been implemented.
-- Silver transformations, Gold modeling, and reporting components are under planned development.
+The repository currently serves as a reference
+implementation rather than an automated deployment package.
 
+## Development Log
 
-## 15. Development Log
-
-This development log documents the actual implementation
-timeline of the Microsoft Fabric Financial Data Platform,
-from initial architecture setup to incremental development,
-validation, and technical documentation.
-
-The project is actively maintained, with daily development
-updates planned as new implementation milestones are completed.
-
-### December 2026
-
-| Date | Development Update | Status |
-|---|---|---|
-| 2026-12-15 | Microsoft Fabric workspace setup | Completed |
-| 2026-12-15 | Medallion Architecture provisioning | Completed |
-| 2026-12-15 | Bronze Lakehouse (LH_Bronze) setup | Completed |
-| 2026-12-15 | Silver Lakehouse (LH_Silver) provisioning | Completed |
-| 2026-12-15 | Gold Warehouse (WH_Gold) provisioning | Completed |
-| 2026-12-15 | Six synthetic financial datasets prepared | Completed |
-| 2026-12-15 | Source datasets uploaded to OneLake landing area | Completed |
-| 2026-12-17 | Bronze customer ingestion pipeline implemented | Completed |
-| 2026-12-17 | Source-to-destination schema mapping configured | Completed |
-| 2026-12-17 | Pipeline troubleshooting and source path correction | Completed |
-| 2026-12-17 | Successful customer CSV ingestion into Delta table | Completed |
-| 2026-12-17 | SQL data quality validation developed and executed | Completed |
-| 2026-12-17 | Validation of 1,000 customer records with zero detected quality issues | Completed |
-| 2026-12-29 | GitHub repository and local development environment configured | Completed |
-| 2026-12-29 | Microsoft Fabric architecture documented | Completed |
-| 2026-12-29 | Bronze ingestion pipeline JSON exported | Completed |
-| 2026-12-29 | Pipeline JSON syntax validation | Completed |
-| 2026-12-29 | Environment-specific identifier sanitization | Initial review |
-| 2026-12-29 | SQL validation script and synthetic datasets added to GitHub | Completed |
-| 2026-12-29 | Implementation screenshots and execution evidence documented | Completed |
-| 2026-12-29 | Initial technical README and development roadmap published | Completed |
-| 2026-12-29 | Initial GitHub portfolio release | Completed |
-
-### Upcoming Development
-
-| Milestone | Status |
+| Date | Milestone |
 |---|---|
-| Metadata-driven ingestion pipeline | Planned |
-| Dynamic source and destination configuration | Planned |
-| Ingestion of remaining financial datasets | Planned |
-| Automated Bronze data quality validation | Planned |
-| Silver Lakehouse PySpark transformations | Planned |
-| Gold Warehouse dimensional modeling | Planned |
-| Power BI semantic model development | Planned |
-| Financial analytics dashboards | Planned |
-| Incremental data processing | Planned |
-| Pipeline monitoring and optimization | Planned |
-| CI/CD and deployment automation | Planned |
+| 2026-12-15 | Fabric workspace and architecture provisioning |
+| 2026-12-15 | Synthetic dataset preparation and upload |
+| 2026-12-17 | Customer ingestion pipeline implementation |
+| 2026-12-17 | Source path troubleshooting and correction |
+| 2026-12-17 | Successful ingestion and SQL validation |
+| 2026-12-29 | Pipeline export and GitHub repository setup |
+| 2026-12-29 | Technical documentation and execution evidence |
 
-This development log will be continuously updated to reflect
-actual implementation progress, technical challenges,
-architecture decisions, and completed milestones.
+## Current Limitations and Next Steps
 
-Detailed changes and incremental improvements will also
-be reflected in the GitHub commit history.
+The current implementation covers customer ingestion
+and initial data quality validation.
 
+My next development priorities are:
 
-## 16. About the Developer
+- [ ] Parameterize the ingestion pipeline
+- [ ] Ingest the remaining financial datasets
+- [ ] Implement automated data quality checks
+- [ ] Develop Silver transformations using PySpark
+- [ ] Build Gold fact and dimension tables
+- [ ] Develop a Power BI semantic model and dashboard
+- [ ] Implement incremental processing
+- [ ] Improve monitoring, error handling, and deployment
 
-### Ria Orolfo Vergara
+## About the Developer
 
-**Business Intelligence & Data Engineering Professional**
+I am Ria Orolfo Vergara, a Business Intelligence
+and Data Engineering professional with seven years
+of industry experience across e-commerce,
+enterprise operations, and financial services.
 
-I am a Business Intelligence and Data Engineering professional with seven years of industry experience delivering data solutions across e-commerce, enterprise operations, and financial services.
+My professional background includes data warehouse
+modernization, ETL/ELT development, report migration,
+semantic modeling, financial analytics, and technical
+team leadership.
 
-My career began in reporting and analytics, progressing into data warehouse modernization, business intelligence development, technical leadership, and modern cloud-based data engineering.
-
-My professional background includes data integration, ETL/ELT development, data warehouse modernization, semantic modeling, report migration, performance optimization, and technical team leadership.
-
-I have worked with local and international organizations, including US and Australian clients, delivering data solutions that support operational reporting, financial analytics, and executive decision-making.
-
-My recent professional experience includes modernizing financial reporting solutions, migrating legacy reporting platforms, developing data transformation models, and working with modern cloud-based data platforms.
-
-### Core Technical Expertise
-
-| Area | Technologies and Skills |
-|---|---|
-| Data Engineering | ETL/ELT, data ingestion, data transformation, pipeline development |
-| Microsoft Fabric | OneLake, Lakehouse, Warehouse, Data Factory, semantic models |
-| Cloud Platforms | Microsoft Azure, Azure Data Factory, Azure Blob Storage |
-| Data Platforms | Snowflake, Databricks, SQL Server |
-| Data Transformation | dbt, SQL, Power Query |
-| Programming | SQL, Python, PySpark |
-| Data Architecture | Medallion Architecture, data warehousing, dimensional modeling |
-| Business Intelligence | Power BI, Tableau, SSRS |
-| Analytical Modeling | DAX, semantic models, star schema |
-| Version Control | Git, GitHub, Visual Studio Code |
-| Leadership | Technical team leadership, stakeholder management, BI solution delivery |
-
-### Purpose of This Portfolio
-
-This independent portfolio demonstrates my hands-on technical capabilities in designing and implementing modern data platforms using Microsoft Fabric.
-
-It combines my professional experience with continuous technical development, focusing on scalable data engineering practices, financial data architecture, data quality, and business analytics.
-
-Rather than presenting only a completed solution, this repository documents the actual implementation journey, including architecture decisions, development processes, validation results, technical challenges, and incremental improvements.
-
-I intend to update this repository daily to document my progress, demonstrate practical implementations, and showcase the evolution of an end-to-end data engineering solution.
-
-Each implementation milestone will be supported by relevant source code, technical documentation, validation results, and execution evidence.
-
----
-
-**Designed and developed by Ria Orolfo Vergara**
-
-Business Intelligence | Data Engineering | Microsoft Fabric
+I developed this independent project to strengthen
+my data engineering capabilities and apply my
+professional experience to an end-to-end Microsoft
+Fabric implementation.
